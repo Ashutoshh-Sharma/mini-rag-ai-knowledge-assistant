@@ -1,0 +1,87 @@
+{
+  "dataset_name": "Mini RAG Assessment Evaluation Suite",
+  "version": "1.0.0",
+  "corpus_documents": [
+    {
+      "doc_key": "zephyr_spec",
+      "title": "Project Zephyr Operations & Security Guide",
+      "file_type": "text",
+      "content": "# Project Zephyr Operations & Security Guide\n\n## Telemetry & Storage\n\nProject Zephyr stores high-frequency telemetry metrics in ChronosDB 4.2. Raw audit logs are retained for 90 calendar days before archival to cold object storage.\n\n## Failover Protocol\n\nThe primary failover quorum requires 5 out of 7 Raft voters and completes leader election within 420 milliseconds. Automated snapshots run daily at 02:15 UTC.\n\n## Security & Encryption\n\nAll tenant payloads are envelope-encrypted using AES-256-GCM with automatic Data Encryption Key (DEK) rotation every 14 days via KMS.\n\n## Billing & Quotas\n\nThe Zephyr billing burst multiplier is 2.75x with a hard monthly cap of 14,500 compute credits per workspace."
+    },
+    {
+      "doc_key": "nimbus_pdf",
+      "title": "Project Nimbus Field Manual",
+      "file_type": "pdf",
+      "filename": "nimbus_field_manual.pdf",
+      "pages": [
+        [
+          "Project Nimbus Field Manual - Deployment",
+          "Project Nimbus operates an autonomous greenhouse sensor grid in Reykjavik.",
+          "Soil moisture probes sample every 45 seconds over LoRaWAN 1.0.4."
+        ],
+        [
+          "Project Nimbus Field Manual - Thermal & Power",
+          "Emergency thermal vents open automatically when cabin heat exceeds 34.5 Celsius.",
+          "The backup battery bank uses LiFePO4 cells rated for 48 kWh total capacity."
+        ]
+      ]
+    }
+  ],
+  "qa_pairs": [
+    {
+      "id": "eval-01",
+      "category": "direct_fact_text",
+      "question": "Which database does Project Zephyr use for telemetry metrics, and how long are raw audit logs retained?",
+      "expected_answered": true,
+      "expected_doc_keys": ["zephyr_spec"],
+      "expected_sections": ["Telemetry & Storage"],
+      "expected_fact_substrings": ["ChronosDB 4.2", "90"]
+    },
+    {
+      "id": "eval-02",
+      "category": "multi_section_synthesis",
+      "question": "In Project Zephyr, how many Raft voters are needed for failover quorum and how often are DEKs rotated?",
+      "expected_answered": true,
+      "expected_doc_keys": ["zephyr_spec"],
+      "expected_sections": ["Failover Protocol", "Security & Encryption"],
+      "expected_fact_substrings": ["5 out of", "7 Raft voters", "14 days"]
+    },
+    {
+      "id": "eval-03",
+      "category": "pdf_direct_fact",
+      "question": "Where does Project Nimbus operate its greenhouse sensor grid and how often do soil moisture probes sample?",
+      "expected_answered": true,
+      "expected_doc_keys": ["nimbus_pdf"],
+      "expected_sections": ["General"],
+      "expected_fact_substrings": ["Reykjavik", "45 seconds"]
+    },
+    {
+      "id": "eval-04",
+      "category": "pdf_multi_page_fact",
+      "question": "In Project Nimbus, at what temperature do emergency thermal vents open and what is the backup battery capacity?",
+      "expected_answered": true,
+      "expected_doc_keys": ["nimbus_pdf"],
+      "expected_sections": ["General"],
+      "expected_fact_substrings": ["34.5", "48 kWh"]
+    },
+    {
+      "id": "eval-05",
+      "category": "citation_and_cross_source",
+      "question": "Compare the scheduled daily snapshot time for Project Zephyr and the radio protocol used by Project Nimbus.",
+      "expected_answered": true,
+      "expected_doc_keys": ["zephyr_spec", "nimbus_pdf"],
+      "expected_sections": ["Failover Protocol", "General"],
+      "expected_fact_substrings": ["02:15 UTC", "LoRaWAN"]
+    },
+    {
+      "id": "eval-06",
+      "category": "unanswerable_guardrail",
+      "question": "What is the cafeteria lunch menu on Fridays in Building 7?",
+      "expected_answered": false,
+      "expected_doc_keys": [],
+      "expected_sections": [],
+      "expected_fact_substrings": []
+    }
+  ]
+}
+

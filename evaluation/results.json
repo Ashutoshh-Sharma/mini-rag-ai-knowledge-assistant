@@ -1,0 +1,385 @@
+{
+  "run_tag": "eca1f872",
+  "executed_at": "2026-11-26T18:00:41.112631+00:00",
+  "dataset_name": "Mini RAG Assessment Evaluation Suite",
+  "evaluation_mode": "live_providers",
+  "corpus_ingested": [
+    {
+      "doc_key": "zephyr_spec",
+      "document_id": "d6809588-67a3-4caf-ad11-a9602e78e308",
+      "file_type": "text",
+      "chunk_count": 1
+    },
+    {
+      "doc_key": "nimbus_pdf",
+      "document_id": "dcc5fb88-8b4f-413f-9346-76aeb5fa6ad7",
+      "file_type": "pdf",
+      "chunk_count": 1
+    }
+  ],
+  "summary_metrics": {
+    "total_qa_pairs": 6,
+    "answerable_pairs": 5,
+    "unanswerable_pairs": 1,
+    "mean_precision_at_k": 0.6,
+    "mean_recall_at_k": 1.0,
+    "automated_fact_match_rate": 1.0,
+    "citation_accuracy": 1.0,
+    "no_answer_guardrail_accuracy": 1.0,
+    "mean_total_latency_ms": 3755.97,
+    "human_judged_quality_status": "pending_human_review"
+  },
+  "results": [
+    {
+      "id": "eval-01",
+      "category": "direct_fact_text",
+      "question": "Which database does Project Zephyr use for telemetry metrics, and how long are raw audit logs retained?",
+      "expected_answered": true,
+      "actual_answered": true,
+      "answer": "Project\u202fZephyr stores its high\u2011frequency telemetry metrics in **ChronosDB\u202f4.2** and retains raw audit logs for **90\u202fcalendar days** before moving them to cold object storage\u3010Source\u202f1\u3011.",
+      "automated_checks": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "k_evaluated": 2,
+        "expected_facts_matched": [
+          "ChronosDB 4.2",
+          "90"
+        ],
+        "automated_fact_match_rate": 1.0,
+        "citation_valid": true,
+        "guardrail_pass": null
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 3286.04
+      },
+      "citations_count": 1,
+      "citations": [
+        {
+          "source_number": 1,
+          "document_title": "[EVAL eca1f872] Project Zephyr Operations & Security Guide",
+          "source": "pasted_text",
+          "section": "Telemetry & Storage / Failover Protocol / Security & Encryption / Billing & Quotas",
+          "chunk_id": "c54bd6e6-38da-4e30-b017-ecee095adfe5",
+          "relevant_snippet": "# Project Zephyr Operations & Security Guide ## Telemetry & Storage Project Zephyr stores high-frequency telemetry metrics in ChronosDB 4.2. Raw audit logs are retained for 90 calendar days before archival to cold object storage. ## Failover Protocol The primary failover quorum requires 5 out of 7 Raft voters and co...",
+          "relevance_score": 0.9505628
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 140,
+        "total_tokens": 883,
+        "is_approximate": false
+      },
+      "cost_estimate": {
+        "estimated_cost_usd": 0.00019545,
+        "input_cost_usd": 0.00011145,
+        "output_cost_usd": 8.4e-05,
+        "pricing_model": "openai/gpt-oss-120b",
+        "is_estimate": true,
+        "disclaimer": "Estimated USD cost based on Groq published rates ($0.15/1M input, $0.6/1M output)."
+      },
+      "duration_ms": 4428.49
+    },
+    {
+      "id": "eval-02",
+      "category": "multi_section_synthesis",
+      "question": "In Project Zephyr, how many Raft voters are needed for failover quorum and how often are DEKs rotated?",
+      "expected_answered": true,
+      "actual_answered": true,
+      "answer": "In Project\u202fZephyr the failover quorum is defined as **5 out of the 7 Raft voters**\u202frequired to elect a new leader\u202f[Source\u202f1].  \n\nThe Data Encryption Keys (DEKs) are rotated **every\u202f14\u202fdays** automatically via the KMS\u202f[Source\u202f1].",
+      "automated_checks": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "k_evaluated": 2,
+        "expected_facts_matched": [
+          "5 out of",
+          "7 Raft voters",
+          "14 days"
+        ],
+        "automated_fact_match_rate": 1.0,
+        "citation_valid": true,
+        "guardrail_pass": null
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 2429.68
+      },
+      "citations_count": 1,
+      "citations": [
+        {
+          "source_number": 1,
+          "document_title": "[EVAL eca1f872] Project Zephyr Operations & Security Guide",
+          "source": "pasted_text",
+          "section": "Telemetry & Storage / Failover Protocol / Security & Encryption / Billing & Quotas",
+          "chunk_id": "c54bd6e6-38da-4e30-b017-ecee095adfe5",
+          "relevant_snippet": "# Project Zephyr Operations & Security Guide ## Telemetry & Storage Project Zephyr stores high-frequency telemetry metrics in ChronosDB 4.2. Raw audit logs are retained for 90 calendar days before archival to cold object storage. ## Failover Protocol The primary failover quorum requires 5 out of 7 Raft voters and co...",
+          "relevance_score": 0.92343384
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 747,
+        "completion_tokens": 231,
+        "total_tokens": 978,
+        "is_approximate": false
+      },
+      "cost_estimate": {
+        "estimated_cost_usd": 0.00025065,
+        "input_cost_usd": 0.00011205,
+        "output_cost_usd": 0.0001386,
+        "pricing_model": "openai/gpt-oss-120b",
+        "is_estimate": true,
+        "disclaimer": "Estimated USD cost based on Groq published rates ($0.15/1M input, $0.6/1M output)."
+      },
+      "duration_ms": 3366.59
+    },
+    {
+      "id": "eval-03",
+      "category": "pdf_direct_fact",
+      "question": "Where does Project Nimbus operate its greenhouse sensor grid and how often do soil moisture probes sample?",
+      "expected_answered": true,
+      "actual_answered": true,
+      "answer": "Project\u202fNimbus runs its autonomous greenhouse sensor grid in **Reykjavik**\u3010Source\u202f1\u3011, and the soil\u2011moisture probes are set to **sample every\u202f45\u202fseconds**\u3010Source\u202f1\u3011.",
+      "automated_checks": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "k_evaluated": 2,
+        "expected_facts_matched": [
+          "Reykjavik",
+          "45 seconds"
+        ],
+        "automated_fact_match_rate": 1.0,
+        "citation_valid": true,
+        "guardrail_pass": null
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 2639.59
+      },
+      "citations_count": 1,
+      "citations": [
+        {
+          "source_number": 1,
+          "document_title": "[EVAL eca1f872] Project Nimbus Field Manual",
+          "source": "eval_eca1f872_nimbus_field_manual.pdf",
+          "section": "General",
+          "chunk_id": "91647f63-bd69-4287-847d-9705a7cf5a8c",
+          "relevant_snippet": "Project Nimbus Field Manual - Deployment Project Nimbus operates an autonomous greenhouse sensor grid in Reykjavik. Soil moisture probes sample every 45 seconds over LoRaWAN 1.0.4. Project Nimbus Field Manual - Thermal & Power Emergency thermal vents open automatically when cabin heat exceeds 34.5 Celsius. The backu...",
+          "relevance_score": 0.94911116
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 741,
+        "completion_tokens": 169,
+        "total_tokens": 910,
+        "is_approximate": false
+      },
+      "cost_estimate": {
+        "estimated_cost_usd": 0.00021255,
+        "input_cost_usd": 0.00011115,
+        "output_cost_usd": 0.0001014,
+        "pricing_model": "openai/gpt-oss-120b",
+        "is_estimate": true,
+        "disclaimer": "Estimated USD cost based on Groq published rates ($0.15/1M input, $0.6/1M output)."
+      },
+      "duration_ms": 4787.88
+    },
+    {
+      "id": "eval-04",
+      "category": "pdf_multi_page_fact",
+      "question": "In Project Nimbus, at what temperature do emergency thermal vents open and what is the backup battery capacity?",
+      "expected_answered": true,
+      "actual_answered": true,
+      "answer": "In Project\u202fNimbus, the emergency thermal vents are programmed to open automatically when the cabin temperature exceeds **34.5\u202f\u00b0C**\u3010Source\u202f1\u3011.  \nThe system\u2019s backup battery bank consists of LiFePO\u2084 cells with a total rated capacity of **48\u202fkWh**\u3010Source\u202f1\u3011.",
+      "automated_checks": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "k_evaluated": 2,
+        "expected_facts_matched": [
+          "34.5",
+          "48 kWh"
+        ],
+        "automated_fact_match_rate": 1.0,
+        "citation_valid": true,
+        "guardrail_pass": null
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 2318.29
+      },
+      "citations_count": 1,
+      "citations": [
+        {
+          "source_number": 1,
+          "document_title": "[EVAL eca1f872] Project Nimbus Field Manual",
+          "source": "eval_eca1f872_nimbus_field_manual.pdf",
+          "section": "General",
+          "chunk_id": "91647f63-bd69-4287-847d-9705a7cf5a8c",
+          "relevant_snippet": "Project Nimbus Field Manual - Deployment Project Nimbus operates an autonomous greenhouse sensor grid in Reykjavik. Soil moisture probes sample every 45 seconds over LoRaWAN 1.0.4. Project Nimbus Field Manual - Thermal & Power Emergency thermal vents open automatically when cabin heat exceeds 34.5 Celsius. The backu...",
+          "relevance_score": 0.9446333
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 179,
+        "total_tokens": 922,
+        "is_approximate": false
+      },
+      "cost_estimate": {
+        "estimated_cost_usd": 0.00021885,
+        "input_cost_usd": 0.00011145,
+        "output_cost_usd": 0.0001074,
+        "pricing_model": "openai/gpt-oss-120b",
+        "is_estimate": true,
+        "disclaimer": "Estimated USD cost based on Groq published rates ($0.15/1M input, $0.6/1M output)."
+      },
+      "duration_ms": 3407.58
+    },
+    {
+      "id": "eval-05",
+      "category": "citation_and_cross_source",
+      "question": "Compare the scheduled daily snapshot time for Project Zephyr and the radio protocol used by Project Nimbus.",
+      "expected_answered": true,
+      "actual_answered": true,
+      "answer": "Project\u202fZephyr performs its automated daily snapshots at **02:15\u202fUTC** each day\u3010Source\u202f1\u3011.  \nProject\u202fNimbus\u2019s sensor grid communicates over the **LoRaWAN\u202f1.0.4** radio protocol\u3010Source\u202f2\u3011.  \n\nThus, the two systems differ in both timing and technology: Zephyr\u2019s operation is a scheduled snapshot at a specific UTC time, while Nimbus relies on a LoRaWAN\u202f1.0.4 wireless protocol for its sensor data collection.",
+      "automated_checks": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "k_evaluated": 2,
+        "expected_facts_matched": [
+          "02:15 UTC",
+          "LoRaWAN"
+        ],
+        "automated_fact_match_rate": 1.0,
+        "citation_valid": true,
+        "guardrail_pass": null
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 2868.82
+      },
+      "citations_count": 2,
+      "citations": [
+        {
+          "source_number": 1,
+          "document_title": "[EVAL eca1f872] Project Zephyr Operations & Security Guide",
+          "source": "pasted_text",
+          "section": "Telemetry & Storage / Failover Protocol / Security & Encryption / Billing & Quotas",
+          "chunk_id": "c54bd6e6-38da-4e30-b017-ecee095adfe5",
+          "relevant_snippet": "# Project Zephyr Operations & Security Guide ## Telemetry & Storage Project Zephyr stores high-frequency telemetry metrics in ChronosDB 4.2. Raw audit logs are retained for 90 calendar days before archival to cold object storage. ## Failover Protocol The primary failover quorum requires 5 out of 7 Raft voters and co...",
+          "relevance_score": 0.5931622
+        },
+        {
+          "source_number": 2,
+          "document_title": "[EVAL eca1f872] Project Nimbus Field Manual",
+          "source": "eval_eca1f872_nimbus_field_manual.pdf",
+          "section": "General",
+          "chunk_id": "91647f63-bd69-4287-847d-9705a7cf5a8c",
+          "relevant_snippet": "Project Nimbus Field Manual - Deployment Project Nimbus operates an autonomous greenhouse sensor grid in Reykjavik. Soil moisture probes sample every 45 seconds over LoRaWAN 1.0.4. Project Nimbus Field Manual - Thermal & Power Emergency thermal vents open automatically when cabin heat exceeds 34.5 Celsius. The backu...",
+          "relevance_score": 0.28945753
+        }
+      ],
+      "token_usage": {
+        "prompt_tokens": 742,
+        "completion_tokens": 217,
+        "total_tokens": 959,
+        "is_approximate": false
+      },
+      "cost_estimate": {
+        "estimated_cost_usd": 0.0002415,
+        "input_cost_usd": 0.0001113,
+        "output_cost_usd": 0.0001302,
+        "pricing_model": "openai/gpt-oss-120b",
+        "is_estimate": true,
+        "disclaimer": "Estimated USD cost based on Groq published rates ($0.15/1M input, $0.6/1M output)."
+      },
+      "duration_ms": 3883.77
+    },
+    {
+      "id": "eval-06",
+      "category": "unanswerable_guardrail",
+      "question": "What is the cafeteria lunch menu on Fridays in Building 7?",
+      "expected_answered": false,
+      "actual_answered": false,
+      "answer": "No relevant information was found in the available documents to answer this question.",
+      "automated_checks": {
+        "precision_at_k": null,
+        "recall_at_k": null,
+        "k_evaluated": 2,
+        "expected_facts_matched": [],
+        "automated_fact_match_rate": null,
+        "citation_valid": null,
+        "guardrail_pass": true
+      },
+      "human_judged_quality": {
+        "status": "pending_human_review",
+        "faithfulness_1_to_5": null,
+        "completeness_1_to_5": null,
+        "clarity_1_to_5": null
+      },
+      "retrieval_info": {
+        "top_k": 10,
+        "final_k": 5,
+        "mmr_lambda": 0.7,
+        "total_retrieved": 2,
+        "total_reranked": 2,
+        "retrieval_duration_ms": 2661.07
+      },
+      "citations_count": 0,
+      "citations": [],
+      "token_usage": null,
+      "cost_estimate": null,
+      "duration_ms": 2661.52
+    }
+  ]
+}
