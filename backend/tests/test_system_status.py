@@ -3,11 +3,20 @@ import unittest
 from unittest.mock import patch
 
 from app.api.system import get_system_status
-from app.core.config import Settings
+from app.core.config import Settings, _parse_cors_origins
 from app.main import app
 
 
 class SystemStatusTests(unittest.TestCase):
+    def test_parse_cors_origins_strips_whitespace_and_trailing_slashes(self) -> None:
+        parsed = _parse_cors_origins(
+            " https://mini-rag.vercel.app/ , http://localhost:5173/// , "
+        )
+        self.assertEqual(
+            parsed,
+            ["https://mini-rag.vercel.app", "http://localhost:5173"],
+        )
+
     def test_system_status_route_registered(self) -> None:
         paths = set(app.openapi()["paths"].keys())
         self.assertIn("/api/system/status", paths)

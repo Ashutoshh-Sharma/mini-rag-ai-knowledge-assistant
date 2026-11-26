@@ -12,7 +12,12 @@ load_dotenv(BACKEND_DIR / ".env", override=False)
 
 
 def _parse_cors_origins(raw_origins: str) -> list[str]:
-    return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    origins: list[str] = []
+    for origin in raw_origins.split(","):
+        cleaned = origin.strip().rstrip("/")
+        if cleaned:
+            origins.append(cleaned)
+    return origins
 
 
 def _resolve_data_dir(raw_path: str) -> Path:
