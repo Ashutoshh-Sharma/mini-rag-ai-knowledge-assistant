@@ -15,6 +15,27 @@ A production-oriented **Retrieval-Augmented Generation (RAG)** application built
 
 ---
 
+## Live Demo & Production Verification
+
+- **Frontend (Vercel)**: https://mini-rag-ai-knowledge-assistant.vercel.app/
+- **Backend Health (Render)**: https://mini-rag-backend-3iju.onrender.com/api/health
+- **Backend Status (Render)**: https://mini-rag-backend-3iju.onrender.com/api/system/status
+
+> [!NOTE]
+> Hosted vectors and chunk payloads are stored separately in **Qdrant Cloud**, while document metadata JSON, chunk cache, and uploaded PDF files live on Render's local filesystem (`DATA_DIR`). Because Render free-tier local filesystem storage is ephemeral, local metadata and uploaded files may not survive restarts, spin-downs, or redeploys (so `GET /api/documents` and local `DELETE`/chunk lookups reset across restarts).
+
+### Production Verification
+
+Verified in live manual testing against the deployed Vercel frontend and Render backend using live Gemini, Qdrant Cloud, Cohere, and Groq services:
+
+- **Text ingestion & factual retrieval**: Pasted text documents ingested cleanly and retrieved factual answers from indexed chunks.
+- **Multi-fact question answering**: Multi-fact questions synthesized accurate, context-grounded answers across retrieved evidence.
+- **Insufficient-information / no-answer handling**: Unanswerable or out-of-scope queries triggered the no-answer guardrail and returned the safe fallback message without fabricating details.
+- **PDF upload, extraction, indexing & retrieval**: Uploaded `.pdf` documents extracted text via `pypdf`, indexed embeddings in Qdrant Cloud, and supported grounded Q&A.
+- **Citations, reranking, latency & cost metrics**: Responses displayed deterministic `[Source N]` citations with source snippets, Cohere reranking scores, retrieval/total latency timings, and Groq token usage / estimated cost metrics.
+
+---
+
 ## Architecture Diagram
 
 ```mermaid
@@ -257,7 +278,8 @@ The reproducible evaluation suite lives in `evaluation/`:
 
 ## Limitations & Future Improvements
 
+- **Render Free-Tier Ephemeral Local Storage**: Qdrant Cloud vectors and chunk payloads are hosted separately and remain available across backend restarts; however, document metadata (`DATA_DIR/documents/*.json`), chunk cache (`DATA_DIR/chunks/*.json`), and uploaded PDFs (`DATA_DIR/uploads/*.pdf`) reside on Render's ephemeral local filesystem and may not survive container restarts, spin-downs, or redeploys (causing `GET /api/documents` to reset to empty and `DELETE /api/documents/{document_id}` or `/chunks` to return `404` for prior uploads unless a persistent disk or external metadata store is added).
 - **Scanned / Image-Only PDFs**: `pypdf` extracts embedded text layers only; OCR support (e.g., Tesseract or multimodal ingestion) is needed for scanned PDFs.
 - **Per-User Auth & Multi-Tenancy**: Single-workspace prototype without authentication or tenant isolation on Qdrant payloads.
 - **Persistent Conversation History**: Chat turns live in React state (`useChat.js`) and reset on page refresh.
-- **Automated Browser UI Testing**: Headless/DevTools Chrome UI automation was not executed in this environment because Chrome remote debugging (`DevToolsActivePort`) was unavailable; manual browser verification or Playwright setup is recommended before final deployment.
+- **Browser Testing Scope**: Manual browser testing of the deployed application was performed successfully across document ingestion, PDF upload, grounded Q&A, citations, and system status; automated browser UI testing (e.g., Playwright or headless Chrome DevTools) was not performed.
